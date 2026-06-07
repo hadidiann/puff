@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puffy Lux Mattress — Hybrid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #ffffff;
+  --gray-50: #f7f7f5;
+  --gray-100: #efefed;
+  --gray-200: #e0e0dc;
+  --gray-300: #c8c8c2;
+  --gray-400: #a0a099;
+  --gray-500: #78786f;
+  --gray-600: #58584f;
+  --gray-700: #3a3a34;
+  --gray-800: #2a2a25;
+  --gray-900: #1a1a16;
+  --green: #2e7d32;
+  --green-light: #e8f5e9;
+  --green-dark: #1b5e20;
+  --gold: #b8860b;
+  --gold-light: #fef9e7;
+  --gift-bg: #fdf8f0;
+  --gift-border: #f0e6d4;
+  --purple: #5b21b6;
+}
+
+html { font-size: 16px; }
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--gray-900);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout ── */
+.pdp-container {
+  width: 1440px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Hero Left ── */
+.hero-left {
+  flex: 1;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-main {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-image {
+  position: absolute; inset: 0;
+  background-image: url('https://cdn.shopify.com/s/files/1/1740/0017/files/og-lux-pinterest--v3.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Badge bar on hero */
+.hero-badge-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 16px 24px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  z-index: 3;
+}
+
+.award-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.9);
+}
+
+.award-badge-icon {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.award-badge-icon svg {
+  width: 16px; height: 16px;
+  fill: rgba(255,255,255,0.7);
+  stroke: none;
+}
+
+.award-badge-text {
+  font-size: 0.6rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgba(255,255,255,0.75);
+}
+
+.award-badge-text strong {
+  display: block;
+  color: rgba(255,255,255,0.95);
+  font-weight: 700;
+  font-size: 0.62rem;
+}
+
+.hero-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 0 40px 28px;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+  z-index: 2;
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-weight: 400; font-size: 1.85rem;
+  line-height: 1.35; color: var(--white); max-width: 480px;
+}
+
+/* Gallery thumbnails */
+.hero-gallery {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--gray-50);
+  border-left: 1px solid var(--gray-100);
+  flex-shrink: 0;
+}
+
+.gallery-thumb {
+  width: 72px;
+  height: 54px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: all 0.15s;
+}
+
+.gallery-thumb:hover { opacity: 1; }
+.gallery-thumb.active {
+  border-color: var(--gray-900);
+  opacity: 1;
+}
+
+/* ── Purchase Panel ── */
+.purchase-panel {
+  width: 440px; min-width: 440px;
+  background: var(--white);
+  display: flex; flex-direction: column;
+  height: 100vh;
+  border-left: 1px solid var(--gray-100);
+}
+
+.panel-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 28px 20px;
+}
+
+/* Product name */
+.product-header { margin-bottom: 6px; }
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+  letter-spacing: -0.01em;
+}
+.product-name em {
+  font-style: italic;
+  font-weight: 700;
+}
+.hybrid-tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.55rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--gray-400); background: var(--gray-100);
+  padding: 3px 8px; border-radius: 4px;
+}
+
+/* Rating */
+.rating-row {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 20px;
+}
+.stars { color: #f5a623; font-size: 0.82rem; letter-spacing: -1px; }
+.rating-text {
+  font-size: 0.75rem; color: var(--gray-500);
+}
+.rating-link {
+  color: var(--gray-600);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.rating-link:hover { color: var(--gray-900); }
+
+/* ── Section labels ── */
+.section-label {
+  font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--gray-500); margin-bottom: 7px;
+}
+
+/* ── Upgrade toggle — segmented ── */
+.upgrade-toggle {
+  display: flex;
+  border: 2px solid var(--gray-900);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.upgrade-opt {
+  flex: 1;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  background: var(--white);
+}
+
+.upgrade-opt + .upgrade-opt {
+  border-left: 1.5px solid var(--gray-200);
+}
+
+.upgrade-opt.selected {
+  background: var(--gray-50);
+  border-left-color: transparent;
+}
+
+.upgrade-opt-name {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--gray-900);
+  margin-bottom: 2px;
+}
+
+.upgrade-opt-meta {
+  font-size: 0.65rem;
+  color: var(--gray-500);
+  line-height: 1.4;
+}
+
+.upgrade-opt-price {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--gray-400);
+  margin-top: 2px;
+}
+
+.popular-badge {
+  position: absolute;
+  top: 6px; right: 8px;
+  font-size: 0.48rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  background: var(--gold-light);
+  border: 1px solid rgba(184,134,11,0.2);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* ── Sizes ── */
+.size-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 6px; margin-bottom: 18px;
+}
+.size-btn {
+  border: 1.5px solid var(--gray-200); border-radius: 8px;
+  padding: 8px 4px; text-align: center; cursor: pointer;
+  background: var(--white); transition: all 0.15s;
+}
+.size-btn:hover { border-color: var(--gray-400); }
+.size-btn.selected {
+  border-color: var(--gray-900); background: var(--gray-50); color: var(--gray-900);
+}
+.size-btn-name { font-weight: 600; font-size: 0.73rem; }
+.size-btn.selected .size-btn-name { color: var(--gray-900); font-weight: 700; }
+.size-btn-dims { font-size: 0.55rem; color: var(--gray-400); }
+.size-btn.selected .size-btn-dims { color: var(--gray-500); }
+
+/* ── Guarantee + Delivery ── */
+.guarantee-line {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--gray-600);
+  margin-bottom: 6px;
+}
+
+.delivery-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--gray-600);
+  margin-bottom: 18px;
+}
+.delivery-line svg { width: 16px; height: 16px; stroke: var(--gray-500); fill: none; stroke-width: 1.5; flex-shrink: 0; }
+.delivery-line strong { color: var(--green-dark); font-weight: 700; }
+
+/* ── Gift row ── */
+.gift-row {
+  background: var(--gift-bg);
+  border: 1px solid var(--gift-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.gift-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.gift-row-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--gray-700);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gift-row-title span { font-size: 0.85rem; }
+
+.gift-row-value {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.gift-row-products {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gift-row-product {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+}
+
+.gift-row-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: contain;
+  background: var(--white);
+  border: 1px solid var(--gift-border);
+  flex-shrink: 0;
+}
+
+.gift-row-name {
+  font-size: 0.6rem;
+  color: var(--gray-600);
+  line-height: 1.3;
+}
+
+.gift-row-plus {
+  font-size: 0.7rem;
+  color: var(--gray-400);
+  flex-shrink: 0;
+}
+
+/* ── Trust row ── */
+.trust-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  border-top: 1px solid var(--gray-100);
+  padding-top: 16px;
+}
+.trust-item { text-align: center; }
+.trust-icon {
+  width: 32px; height: 32px; margin: 0 auto 4px;
+  display: flex; align-items: center; justify-content: center;
+}
+.trust-icon svg {
+  width: 26px; height: 26px; stroke: var(--gray-500); fill: none;
+  stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round;
+}
+.trust-label {
+  font-size: 0.6rem; font-weight: 600; color: var(--gray-600); line-height: 1.35;
+}
+
+/* ── Pinned CTA footer ── */
+.panel-cta {
+  border-top: 1px solid var(--gray-100);
+  padding: 14px 28px 18px;
+  background: var(--white);
+  flex-shrink: 0;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.04);
+}
+
+/* Sale tag in CTA */
+.cta-sale-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--green);
+  color: var(--white);
+  font-size: 0.55rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.cta-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 1px;
+}
+
+.cta-price {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--gray-900);
+  letter-spacing: -0.02em;
+}
+
+.cta-price-original {
+  font-size: 1rem;
+  color: var(--gray-400);
+  text-decoration: line-through;
+}
+
+.cta-price-save {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--green-light);
+  padding: 3px 9px;
+  border-radius: 100px;
+}
+
+.cta-code-line {
+  font-size: 0.7rem;
+  color: var(--gray-500);
+  margin-bottom: 4px;
+}
+.cta-code-line code {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 800;
+  color: var(--green-dark);
+  background: var(--green-light);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+}
+
+.cta-affirm {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: var(--gray-500);
+  margin-bottom: 12px;
+}
+
+.cta-affirm b { color: var(--gray-700); font-weight: 600; }
+
+.cta-affirm-wordmark {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--purple);
+  letter-spacing: 0.02em;
+}
+
+.cta-affirm-link {
+  color: var(--purple);
+  font-weight: 600;
+  font-size: 0.67rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  margin-left: auto;
+}
+.cta-affirm-link:hover { color: var(--gray-900); }
+
+.btn-atc {
+  width: 100%;
+  background: var(--gray-900);
+  color: var(--white);
+  border: none;
+  padding: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-atc:hover { background: var(--gray-700); }
+
+/* ── Affirm Modal ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 2000;
+  display: none;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+
+body.modal-open .purchase-panel::after {
+  content: ''; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 1999; pointer-events: auto;
+}
+
+.affirm-modal {
+  background: var(--white); border-radius: 16px;
+  width: 420px; max-width: 92vw; padding: 32px;
+  position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  z-index: 2001;
+}
+.affirm-modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 32px; height: 32px; border: none;
+  background: var(--gray-50); border-radius: 50%;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: var(--gray-600);
+}
+.affirm-modal-close:hover { background: var(--gray-100); }
+.affirm-modal h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 1.25rem; margin-bottom: 6px;
+}
+.affirm-modal-subtitle { font-size: 0.82rem; color: var(--gray-500); margin-bottom: 24px; line-height: 1.5; }
+.affirm-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.affirm-option {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; border: 1.5px solid var(--gray-200);
+  border-radius: 10px; cursor: pointer;
+}
+.affirm-option:hover { border-color: var(--gray-400); }
+.affirm-option.selected { border-color: var(--gray-900); background: var(--gray-50); }
+.affirm-option-term { font-weight: 600; font-size: 0.85rem; }
+.affirm-option-apr { font-size: 0.7rem; color: var(--gray-400); }
+.affirm-option-monthly {
+  font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem;
+}
+.affirm-option-per { font-size: 0.68rem; color: var(--gray-400); }
+.affirm-footer {
+  font-size: 0.7rem; color: var(--gray-400); line-height: 1.5;
+  border-top: 1px solid var(--gray-100); padding-top: 14px;
+}
+.affirm-prequalify {
+  display: inline-block; margin-top: 8px; font-size: 0.75rem;
+  font-weight: 600; color: var(--gray-900); text-decoration: underline;
+  text-underline-offset: 2px; cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<main class="pdp-container">
+  <!-- Hero Left -->
+  <section class="hero-left">
+    <div class="hero-main">
+      <div class="hero-image"></div>
+
+      <!-- Award badge bar -->
+      <div class="hero-badge-bar">
+        <div class="award-badge">
+          <div class="award-badge-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></div>
+          <div class="award-badge-text"><strong>Good Housekeeping</strong>Best Hybrid 2025</div>
+        </div>
+        <div class="award-badge">
+          <div class="award-badge-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></div>
+          <div class="award-badge-text"><strong>Best Mattress Online</strong>Best Luxury 2026</div>
+        </div>
+        <div class="award-badge">
+          <div class="award-badge-icon"><svg viewBox="0 0 24 24"><path d="M12 15l-3.5 2 .67-3.89L6 10.11l3.91-.57L12 6l2.09 3.54 3.91.57-2.83 2.76.67 3.89z"/><path d="M12 2a10 10 0 100 20 10 10 0 000-20z" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1"/></svg></div>
+          <div class="award-badge-text"><strong>Product of the Year</strong>Best Mattress 2025</div>
+        </div>
+        <div class="award-badge">
+          <div class="award-badge-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></div>
+          <div class="award-badge-text"><strong>CNN</strong>Side Sleepers 2025</div>
+        </div>
+        <div class="award-badge">
+          <div class="award-badge-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></div>
+          <div class="award-badge-text"><strong>Healthline</strong>Back Pain 2025</div>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <h1 class="hero-headline">Engineered for deeper sleep, built to last a lifetime.</h1>
+      </div>
+    </div>
+
+    <!-- Gallery thumbnails -->
+    <div class="hero-gallery">
+      <img class="gallery-thumb active" src="https://cdn.shopify.com/s/files/1/1740/0017/files/og-lux-pinterest--v3.jpg" alt="Hero" onclick="switchHero(this)">
+      <img class="gallery-thumb" src="https://cdn.shopify.com/s/files/1/1740/0017/files/gallery--lux--01--v11.05.26.png" alt="Cross section" onclick="switchHero(this)" onerror="this.style.background='var(--gray-200)'">
+      <img class="gallery-thumb" src="https://cdn.shopify.com/s/files/1/1740/0017/files/gallery--lux--02--v21.05.26.jpg" alt="Detail" onclick="switchHero(this)" onerror="this.style.background='var(--gray-200)'">
+      <img class="gallery-thumb" src="https://cdn.shopify.com/s/files/1/1740/0017/files/gallery--lux--03--v21.05.26.jpg" alt="Lifestyle" onclick="switchHero(this)" onerror="this.style.background='var(--gray-200)'">
+      <img class="gallery-thumb" src="https://cdn.shopify.com/s/files/1/1740/0017/files/upgrade--lux--v11.05.26.png" alt="Layers" onclick="switchHero(this)" onerror="this.style.background='var(--gray-200)'">
+    </div>
+  </section>
+
+  <!-- Purchase Panel -->
+  <aside class="purchase-panel">
+    <div class="panel-scroll">
+
+      <!-- Product name: "Lux" in italic -->
+      <div class="product-header">
+        <h2 class="product-name">Puffy <em>Lux</em> Mattress <span class="hybrid-tag">Hybrid</span></h2>
+      </div>
+
+      <!-- Rating -->
+      <div class="rating-row">
+        <div class="stars">★★★★★</div>
+        <span class="rating-text">5.0 · <span class="rating-link">13,500+ reviews</span></span>
+      </div>
+
+      <!-- Upgrade toggle -->
+      <div class="section-label">Choose your model</div>
+      <div class="upgrade-toggle">
+        <div class="upgrade-opt selected" data-upgrade="lux" onclick="selectUpgrade('lux')">
+          <div class="upgrade-opt-name">Puffy Lux</div>
+          <div class="upgrade-opt-meta">Medium-Plush · 8 Layers</div>
+        </div>
+        <div class="upgrade-opt" data-upgrade="royal" onclick="selectUpgrade('royal')">
+          <span class="popular-badge">Popular</span>
+          <div class="upgrade-opt-name">Puffy Royal</div>
+          <div class="upgrade-opt-meta">Ultra-Plush · 10 Layers</div>
+          <div class="upgrade-opt-price">+$340</div>
+        </div>
+      </div>
+
+      <!-- Sizes — 9 -->
+      <div class="section-label">Select your size</div>
+      <div class="size-grid">
+        <div class="size-btn" data-size="twin" onclick="selectSize(this)"><div class="size-btn-name">Twin</div><div class="size-btn-dims">38″ × 75″</div></div>
+        <div class="size-btn" data-size="twin-xl" onclick="selectSize(this)"><div class="size-btn-name">Twin XL</div><div class="size-btn-dims">38″ × 80″</div></div>
+        <div class="size-btn" data-size="full" onclick="selectSize(this)"><div class="size-btn-name">Full</div><div class="size-btn-dims">54″ × 75″</div></div>
+        <div class="size-btn selected" data-size="queen" onclick="selectSize(this)"><div class="size-btn-name">Queen</div><div class="size-btn-dims">60″ × 80″</div></div>
+        <div class="size-btn" data-size="king" onclick="selectSize(this)"><div class="size-btn-name">King</div><div class="size-btn-dims">76″ × 80″</div></div>
+        <div class="size-btn" data-size="cal-king" onclick="selectSize(this)"><div class="size-btn-name">Cal King</div><div class="size-btn-dims">72″ × 84″</div></div>
+        <div class="size-btn" data-size="split-hd-queen" onclick="selectSize(this)"><div class="size-btn-name">Split Hd Queen</div><div class="size-btn-dims">60″ × 80″</div></div>
+        <div class="size-btn" data-size="split-hd-king" onclick="selectSize(this)"><div class="size-btn-name">Split Hd King</div><div class="size-btn-dims">76″ × 80″</div></div>
+        <div class="size-btn" data-size="split-king" onclick="selectSize(this)"><div class="size-btn-name">Split King</div><div class="size-btn-dims">76″ × 80″</div></div>
+      </div>
+
+      <!-- Gift row with product images -->
+      <div class="gift-row">
+        <div class="gift-row-header">
+          <div class="gift-row-title"><span>🎁</span> Free with your order</div>
+          <div class="gift-row-value">$315 FREE</div>
+        </div>
+        <div class="gift-row-products">
+          <div class="gift-row-product">
+            <img class="gift-row-img" src="https://cdn.shopify.com/s/files/1/1740/0017/files/hp--free-pillow--v3.1.png" alt="Pillows" onerror="this.style.background='var(--gray-100)'">
+            <div class="gift-row-name">2× Memory Foam Pillows</div>
+          </div>
+          <div class="gift-row-plus">+</div>
+          <div class="gift-row-product">
+            <img class="gift-row-img" src="https://cdn.shopify.com/s/files/1/1740/0017/files/bundle-sleep-mask.png" alt="Sleep Mask" onerror="this.style.background='var(--gray-100)'">
+            <div class="gift-row-name">Signature Sleep Mask</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guarantee + Delivery -->
+      <div class="guarantee-line">100% money-back guarantee.</div>
+      <div class="delivery-line">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Order <strong>today</strong> for delivery by Jun 10–15.
+      </div>
+
+      <!-- Trust -->
+      <div class="trust-row">
+        <div class="trust-item">
+          <div class="trust-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 12a5 5 0 005 5h1a2 2 0 002-2V9a2 2 0 00-2-2H7a5 5 0 00-5 5z"/><path d="M22 12a5 5 0 00-5-5h-1a2 2 0 00-2 2v6a2 2 0 002 2h1a5 5 0 005-5z"/><path d="M12 2a10 10 0 0110 10"/><path d="M12 2A10 10 0 002 12"/></svg></div>
+          <div class="trust-label">365-Night<br>Sleep Trial</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div class="trust-label">Free Shipping<br>&amp; Returns</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+          <div class="trust-label">Lifetime<br>Warranty</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="16" x2="21" y2="16"/><line x1="7" y1="4" x2="7" y2="18"/><line x1="11" y1="4" x2="11" y2="18"/><line x1="15" y1="4" x2="15" y2="18"/></svg></div>
+          <div class="trust-label">Assembled<br>in USA</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pinned CTA -->
+    <div class="panel-cta">
+      <div class="cta-sale-tag">Memorial Day Sale Extended</div>
+      <div class="cta-price-row">
+        <span class="cta-price" id="priceDisplay">$1,349</span>
+        <span class="cta-price-original" id="priceOriginal">$1,449</span>
+        <span class="cta-price-save" id="priceSave">Save $100</span>
+      </div>
+      <div class="cta-code-line">with code <code>MEMORIALDAY</code></div>
+      <div class="cta-affirm">
+        or as low as <b id="affirmMonthly">$113</b>/mo with <span class="cta-affirm-wordmark">affirm</span> · 0% APR
+        <span class="cta-affirm-link" onclick="openAffirmModal()">See if you qualify</span>
+      </div>
+      <button class="btn-atc" id="atcBtn">Add to Cart — $1,349</button>
+    </div>
+
+  </aside>
+</main>
+
+<!-- Affirm Modal -->
+<div class="modal-overlay" id="affirmModal" onclick="closeAffirmModal(event)">
+  <div class="affirm-modal" onclick="event.stopPropagation()">
+    <button class="affirm-modal-close" onclick="closeAffirmModal()">✕</button>
+    <h3>Pay over time with Affirm</h3>
+    <p class="affirm-modal-subtitle">Split your purchase into easy monthly payments. No hidden fees. Quick approval — won't affect your credit score.</p>
+    <div class="affirm-options">
+      <div class="affirm-option selected" onclick="selectAffirmTerm(this)">
+        <div><div class="affirm-option-term">6 months</div><div class="affirm-option-apr">0% APR</div></div>
+        <div style="text-align:right"><div class="affirm-option-monthly" id="affirm6">$225</div><div class="affirm-option-per">/mo</div></div>
+      </div>
+      <div class="affirm-option" onclick="selectAffirmTerm(this)">
+        <div><div class="affirm-option-term">12 months</div><div class="affirm-option-apr">0% APR</div></div>
+        <div style="text-align:right"><div class="affirm-option-monthly" id="affirm12">$113</div><div class="affirm-option-per">/mo</div></div>
+      </div>
+      <div class="affirm-option" onclick="selectAffirmTerm(this)">
+        <div><div class="affirm-option-term">24 months</div><div class="affirm-option-apr">15% APR</div></div>
+        <div style="text-align:right"><div class="affirm-option-monthly" id="affirm24">$65</div><div class="affirm-option-per">/mo</div></div>
+      </div>
+      <div class="affirm-option" onclick="selectAffirmTerm(this)">
+        <div><div class="affirm-option-term">36 months</div><div class="affirm-option-apr">15% APR</div></div>
+        <div style="text-align:right"><div class="affirm-option-monthly" id="affirm36">$47</div><div class="affirm-option-per">/mo</div></div>
+      </div>
+    </div>
+    <div class="affirm-footer">
+      Payment options through Affirm are subject to eligibility. Rates from 0–36% APR.
+      <br><span class="affirm-prequalify">Prequalify now →</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const prices = {
+  lux: {
+    twin:{sale:749,orig:799},'twin-xl':{sale:849,orig:899},full:{sale:1149,orig:1249},
+    queen:{sale:1349,orig:1449},king:{sale:1549,orig:1649},'cal-king':{sale:1549,orig:1649},
+    'split-hd-queen':{sale:1649,orig:1749},'split-hd-king':{sale:1849,orig:1949},'split-king':{sale:1849,orig:1949}
+  },
+  royal: {
+    twin:{sale:1089,orig:1139},'twin-xl':{sale:1189,orig:1239},full:{sale:1489,orig:1589},
+    queen:{sale:1689,orig:1789},king:{sale:1889,orig:1989},'cal-king':{sale:1889,orig:1989},
+    'split-hd-queen':{sale:1989,orig:2089},'split-hd-king':{sale:2189,orig:2289},'split-king':{sale:2189,orig:2289}
+  }
+};
+let currentUpgrade='lux', currentSize='queen';
+function fmt(n){ return '$'+n.toLocaleString('en-US'); }
+
+function updatePrice(){
+  const p=prices[currentUpgrade][currentSize], save=p.orig-p.sale;
+  document.getElementById('priceDisplay').textContent=fmt(p.sale);
+  document.getElementById('priceOriginal').textContent=fmt(p.orig);
+  document.getElementById('priceSave').textContent='Save '+fmt(save);
+  document.getElementById('atcBtn').textContent='Add to Cart — '+fmt(p.sale);
+  document.getElementById('affirmMonthly').textContent=fmt(Math.round(p.sale/12));
+  document.getElementById('affirm6').textContent=fmt(Math.round(p.sale/6));
+  document.getElementById('affirm12').textContent=fmt(Math.round(p.sale/12));
+  document.getElementById('affirm24').textContent=fmt(Math.round((p.sale*1.15)/24));
+  document.getElementById('affirm36').textContent=fmt(Math.round((p.sale*1.15)/36));
+}
+
+function selectUpgrade(type){
+  currentUpgrade=type;
+  document.querySelectorAll('.upgrade-opt').forEach(el=>el.classList.toggle('selected',el.dataset.upgrade===type));
+  updatePrice();
+}
+
+function selectSize(el){
+  currentSize=el.dataset.size;
+  document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  updatePrice();
+}
+
+function switchHero(thumb){
+  document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active'));
+  thumb.classList.add('active');
+  document.querySelector('.hero-image').style.backgroundImage='url('+thumb.src+')';
+}
+
+function openAffirmModal(){
+  document.getElementById('affirmModal').style.display='flex';
+  document.body.classList.add('modal-open');
+  requestAnimationFrame(()=>document.getElementById('affirmModal').classList.add('open'));
+}
+
+function closeAffirmModal(e){
+  if(e&&e.target!==e.currentTarget) return;
+  const m=document.getElementById('affirmModal');
+  m.classList.remove('open');
+  document.body.classList.remove('modal-open');
+  setTimeout(()=>m.style.display='none',200);
+}
+
+function selectAffirmTerm(el){
+  document.querySelectorAll('.affirm-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeAffirmModal(); });
+</script>
+</body>
+</html>
